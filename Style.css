@@ -1,0 +1,137 @@
+/* esto es para que no marque de rojo el editor */
+:root {
+    --board: 450px;
+    --tile: 15px;
+}
+
+/*-----------------------*/
+
+#container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    border-radius: 5px;
+    background:
+            linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%),
+            linear-gradient(90deg,
+            rgba(255, 0, 0, 0.05),
+            rgba(0, 255, 0, 0.02),
+            rgba(0, 0, 255, 0.05));
+    background-size: 100% 3px, 4px 100%;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+    animation: crt-flicker 0.15s infinite;
+}
+
+#container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 11;
+    border-radius: 5px;
+    background: radial-gradient(
+            circle at 50% 40%,
+            rgba(255, 255, 255, 0.06) 0%,
+            rgba(0, 0, 0, 0.15) 100%
+    );
+}
+
+@keyframes crt-flicker {
+    0%   { opacity: 0.96; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.97; }
+}
+
+
+
+
+/*_______________________*/
+@font-face {
+    font-family: "Retrotech";
+    src: url("RETROTECH.ttf") format("truetype");
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Retrotech", system-ui;
+}
+
+#Info .Score {
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    width: var(--board);
+    box-sizing: border-box;
+    padding: 0 15px;
+    margin:  7px 15px;
+}
+
+
+#container {
+    width: var(--board);
+    height: var(--board);
+    background-color: #575c4a;
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 0 0 2px #575c4a;
+    outline: 4px solid black;
+    outline-offset: 2px;
+}
+.head,
+.body,
+.food {
+    width: var(--tile);
+    height: var(--tile);
+    box-sizing: border-box;
+    border: 3px solid black;
+    border-radius: 5px;
+    position: absolute;
+}
+
+.head { background-color: #006400; }
+.body { background-color: #2e8b57; }
+.food { background-color: #c80000; }
+
+#field {
+    position: absolute;
+    inset: 0;
+}
+
+#gameOver {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    border-radius: 5px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+}
+
+#gameOver h2 {
+    font-size: 40px;
+    margin: 0;
+}
+
+#PlayBtn {
+    font-family: inherit;
+    font-size: 15px;
+    color: white;
+    background-color: rgb(33, 100, 0);
+    border-radius: 8px;
+    padding: 6px 20px;
+
+}
+
+.hidden {
+    display: none !important;
+}
